@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú Múltiple Desplegable (Gógol incluido)</title>
+    <style>
+        /* ------------------------------------- */
+        /* 1. Estilos Generales y Coherencia Visual */
+        /* (Sin cambios en esta sección) */
+        /* ------------------------------------- */
+        body {
+            font-family: 'Georgia', serif; 
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        .navbar {
+            background-color: #4a6a8c; 
+            color: white;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex; 
+        }
+        
+        /* ------------------------------------- */
+        /* 2. Estilos del Nivel 1 (Pestañas Principales) */
+        /* ------------------------------------- */
+
+        .nav-item {
+            position: relative; 
+        }
+
+        .nav-item > a {
+            display: block;
+            padding: 15px 20px;
+            text-decoration: none;
+            color: white;
+            text-transform: uppercase;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .nav-item > a:hover {
+            background-color: #3b546e; 
+        }
+
+        .dropdown-item > a::after {
+            content: ' ▼';
+            font-size: 0.8em;
+            margin-left: 5px;
+        }
+
+        /* ------------------------------------- */
+        /* 3. Estilos del Menú Desplegable (Nivel 2) */
+        /* ------------------------------------- */
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background-color: #6a8c99; 
+            min-width: 250px;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px); 
+            transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s;
+            border-top: 3px solid #ac2f33; 
+        }
+
+        .nav-item:hover > .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-menu > li {
+            position: relative; 
+        }
+
+        .dropdown-menu li a {
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: white;
+            white-space: nowrap; 
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-menu li a:hover {
+            background-color: #4a6a8c;
+        }
+        
+        /* ------------------------------------- */
+        /* 4. Estilos del Nivel 3 (Submenú de Novelas/Cuentos) */
+        /* ------------------------------------- */
+        
+        .has-submenu > a::after {
+            content: ' ▶'; 
+            float: right;
+            margin-left: 10px;
+        }
+
+        .submenu-novelas {
+            position: absolute;
+            top: 0; 
+            left: 100%; 
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            background-color: #3b546e; 
+            min-width: 200px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s;
+            border-left: 3px solid #f0e68c; 
+        }
+        
+        .dropdown-menu > li:hover > .submenu-novelas {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .submenu-novelas li a:hover {
+             background-color: #4a6a8c;
+        }
+        
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <ul class="nav-list">
+            
+            <li class="nav-item dropdown-item">
+                <a href="#">Autores Clave</a>
+                <ul class="dropdown-menu">
+                    
+                    <li class="has-submenu">
+                        <a href="#tolstoi">León Tolstói</a>
+                        <ul class="submenu-novelas">
+                            <li><a href="https://www.isliada.org/static/images/2019/06/Guerra-y-paz.jpg">Guerra y Paz</a></li>
+                            <li><a href="https://editorialverbum.es/wp-content/uploads/2019/07/Ana-Karenina-1.jpg">Anna Karénina</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="has-submenu">
+                        <a href="#dostoievski">Fiódor Dostoievski</a>
+                        <ul class="submenu-novelas">
+                            <li><a href="https://m.media-amazon.com/images/I/412FCrSu+1L._AC_UF1000,1000_QL80_.jpg">Crimen y Castigo</a></li>
+                            <li><a href="https://www.cuestalibros.com/content/images/thumbs/0032933_6188417-h.jpg_550.jpeg">Los Hermanos Karamázov</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="has-submenu">
+                        <a href="#gogol">Nikolái Gógol</a>
+                        <ul class="submenu-novelas">
+                            <li><a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRH9q0uqx8Tg2RI6GkK6ToOoMzD_GNSk69CnQ&s">Almas Muertas</a></li>
+                            <li><a href="https://www.storytel.com/es/books/taras-bulba-1602723">Tarás Bulba</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li class="has-submenu">
+                        <a href="#chejov">Antón Chéjov</a>
+                        <ul class="submenu-novelas">
+                            <li><a href="https://images.cdn2.buscalibre.com/fit-in/360x360/4b/33/4b3304f77876c25cd3e8babde159401d.jpg">El Jardín de los Cerezos</a></li>
+                            <li><a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROmq3egB36swAWsQjoo9YMV6LuY8B-bh8u5A&s">Las Tres Hermanas</a></li>
+                        </ul>
+                    </li>
+                    
+                </ul>
+            </li>
+            
+            <li class="nav-item dropdown-item">
+                <a href="#">Novelas Épicas</a>
+                <ul class="dropdown-menu">
+                    <li><a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQisa5ewhI64d4uE3Qk9ngNoEVc9XeWyNpy0g&s">El Doctor Zhivago</a></li>
+                    <li><a href="https://www.amazon.com.mx/Padres-hijos-Ivan-Turgenev/dp/8446024853">Padres e Hijos</a></li>
+                    <li><a href="https://www.alianzaeditorial.es/imagenes/libros/grande/9788420682532-el-heroe-de-nuestro-tiempo.jpg">Un Héroe de Nuestro Tiempo</a></li>
+                </ul>
+            </li>
+
+            <li class="nav-item dropdown-item">
+                <a href="#">Cuentos Famosos</a>
+                <ul class="dropdown-menu">
+                    <li><a href="https://www.amazon.com/-/es/dama-del-perrito-Spanish/dp/1523215364">La Dama del Perrito</a></li>
+                    <li><a href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRTqa0Dynv1iP3ApEGRjZO_esipXyB0liSzHw&s">La Muerte de Iván Ilich</a></li>
+                    <li><a href="https://images-na.ssl-images-amazon.com/images/I/51oPW4qEk6L.jpg">El Capote</a></li>
+                </ul>
+            </li>
+            
+        </ul>
+    </nav>
+    
+    <div style="padding: 20px; text-align: center;">
+        <h2>Bienvenidos a la Literatura Rusa</h2>
+        <p>Ahora tienes tres pestañas principales desplegables:</p>
+        <ul>
+            <li><b>Autores Clave:</b> Con submenús de segundo nivel (las novelas al lado del autor).</li>
+            <li><b>Novelas Épicas:</b> Despliega una lista directa de novelas.</li>
+            <li><b>Cuentos Famosos: </b> una lista directa de cuentos.</li>
+        </ul>
+    </div>
+
+</body>
+</html>
